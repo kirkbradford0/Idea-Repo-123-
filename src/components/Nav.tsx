@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 export default function Nav() {
   return (
     <nav
@@ -47,22 +49,37 @@ export default function Nav() {
         ))}
       </div>
 
-      <button
-        className="px-4 py-2 text-sm font-bold tracking-widest uppercase transition-all"
-        style={{
-          background: "#ED7824",
-          color: "#06080d",
-          fontFamily: "monospace",
-        }}
-        onMouseEnter={(e) =>
-          ((e.target as HTMLButtonElement).style.opacity = "0.85")
-        }
-        onMouseLeave={(e) =>
-          ((e.target as HTMLButtonElement).style.opacity = "1")
-        }
-      >
-        Start Free
-      </button>
+      <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+        <Link
+          href="/dashboard"
+          className="px-4 py-2 text-sm font-bold tracking-widest uppercase transition-all"
+          style={{
+            background: "transparent",
+            color: "#00FF41",
+            fontFamily: "monospace",
+            border: "1px solid rgba(0,255,65,0.4)",
+            textDecoration: "none",
+          }}
+        >
+          LAUNCH APP
+        </Link>
+        <button
+          className="px-4 py-2 text-sm font-bold tracking-widest uppercase transition-all"
+          style={{
+            background: "#ED7824",
+            color: "#06080d",
+            fontFamily: "monospace",
+          }}
+          onMouseEnter={(e) =>
+            ((e.target as HTMLButtonElement).style.opacity = "0.85")
+          }
+          onMouseLeave={(e) =>
+            ((e.target as HTMLButtonElement).style.opacity = "1")
+          }
+        >
+          Start Free
+        </button>
+      </div>
     </nav>
   );
 }

@@ -19,6 +19,12 @@ const config: Config = {
         body: "#e2e8f0",
         border: "rgba(255,255,255,0.07)",
         "border-accent": "rgba(237,120,36,0.35)",
+        // Record Kit terminal theme
+        "rk-bg": "#000000",
+        "rk-green": "#00FF41",
+        "rk-dim": "rgba(0,255,65,0.12)",
+        "rk-border": "rgba(0,255,65,0.25)",
+        "rk-muted": "rgba(255,255,255,0.45)",
       },
       fontFamily: {
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],

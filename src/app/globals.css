@@ -33,3 +33,33 @@ body {
   background: rgba(237, 120, 36, 0.35);
   border-radius: 2px;
 }
+
+/* Record Kit — terminal aesthetic scrollbar override */
+.rk-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 65, 0.3);
+}
+
+/* Select arrow override for Record Kit dropdowns */
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2300FF41' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 30px !important;
+}
+
+/* Print styles for Proof document */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #proof-doc,
+  #proof-doc * {
+    visibility: visible;
+  }
+  #proof-doc {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}
