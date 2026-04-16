@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --fm-green:        #39FF14;
+  --fm-green-dim:    #1a7a09;
+  --fm-bg:           #0a0a0f;
+  --fm-card:         #14141a;
+  --fm-card-border:  #2a2a35;
+  --fm-text:         #f0f0f0;
+  --fm-muted:        #888899;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--fm-bg);
+  color: var(--fm-text);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Tesla electric flicker ── */
+@keyframes teslaFlicker {
+  0%, 93%, 96%, 100% { opacity: 1;   filter: drop-shadow(0 0 12px #39FF14); }
+  94%                { opacity: 0.5; filter: drop-shadow(0 0 4px #39FF14);  }
+  95%                { opacity: 0.9; filter: drop-shadow(0 0 24px #39FF14); }
+}
+
+.tesla-figure {
+  animation: teslaFlicker 3.5s infinite;
+}
+
+/* ── Spark particles ── */
+@keyframes sparkDrift {
+  0%   { transform: translate(0, 0) scale(1);                                   opacity: 1; }
+  40%  { transform: translate(var(--dx), var(--dy)) scale(0.6);                 opacity: 0.8; }
+  100% { transform: translate(calc(var(--dx) * 2.2), calc(var(--dy) * 2.2)) scale(0); opacity: 0; }
+}
+
+.spark-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--fm-green);
+  box-shadow: 0 0 6px 2px var(--fm-green);
+  animation: sparkDrift 1.2s ease-out forwards;
+  pointer-events: none;
+}
+
+/* ── Component layer ── */
+@layer components {
+  .fm-card-base {
+    @apply bg-fm-card border border-fm-card-border rounded-2xl
+           transition-all duration-300 ease-out cursor-pointer;
+  }
+
+  .fm-card-base:hover {
+    @apply border-fm-green;
+    box-shadow: 0 0 24px 6px #39FF1433;
+  }
+
+  .fm-card-selected {
+    border-color: #39FF14 !important;
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 12px 3px #39FF1444; }
+    50%      { box-shadow: 0 0 30px 8px #39FF1488; }
+  }
+
+  .fm-btn-primary {
+    @apply bg-fm-green text-black font-semibold px-8 py-3 rounded-full
+           transition-all duration-200 hover:brightness-110 active:scale-95;
+  }
+
+  .fm-why-link {
+    color: var(--fm-green);
+    @apply text-sm font-medium cursor-pointer transition-opacity duration-200 hover:opacity-75;
+  }
+}
